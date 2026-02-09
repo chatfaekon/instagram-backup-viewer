@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Backup do Instagram</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>Instagram Backup Viewer</h1>
+            <div class="upload-section">
+                <label for="fileInput" class="upload-btn">Carregar JSON (ex: posts_1.json)</label>
+                <input type="file" id="fileInput" accept=".json">
+                <br><br>
+                <label for="dirInput" class="upload-btn">Carregar Pasta (backup completo)</label>
+                <input type="file" id="dirInput" webkitdirectory multiple>
+            </div>
+            <div class="nav">
+                <button class="nav-btn" data-target="feed-section">Feed</button>
+                <button class="nav-btn" data-target="stories-section">Stories</button>
+                <button class="nav-btn" data-target="igtv-section">IGTV</button>
+                <button class="nav-btn" data-target="comments-section">Comentários</button>
+                <button class="nav-btn" data-target="likes-section">Curtidas</button>
+                <button class="nav-btn" data-target="messages-section">Mensagens</button>
+            </div>
+        </header>
+
+        <div id="feed-section" class="section">
+            <div id="posts-grid" class="posts-grid"></div>
+        </div>
+
+        <div id="stories-section" class="section hidden">
+            <div id="stories-grid" class="posts-grid"></div>
+        </div>
+
+        <div id="igtv-section" class="section hidden">
+            <div id="igtv-grid" class="posts-grid"></div>
+        </div>
+
+        <div id="comments-section" class="section hidden">
+            <div id="comments-list" class="list"></div>
+        </div>
+
+        <div id="likes-section" class="section hidden">
+            <div id="likes-list" class="list"></div>
+        </div>
+
+        <div id="messages-section" class="section hidden">
+            <div class="messages-layout">
+                <div id="threads-list" class="threads-list"></div>
+                <div id="thread-view" class="thread-view"></div>
+            </div>
+        </div>
+        
+        <div id="empty-state" class="empty-state">
+            <p>Selecione o arquivo de backup (.json) para visualizar suas fotos.</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
